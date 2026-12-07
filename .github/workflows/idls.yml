@@ -20,7 +20,7 @@ jobs:
           desc() { kind=$1; n=$2; M=$3; stop=$4; secs=$5; K=$(echo $kind | tr a-z A-Z); echo "start $kind $n $M"
             while [ $M -ge $stop ]; do
               f=out/${K}_Q${n}_${M}.txt
-              r=$(timeout $((secs+30)) ./idls $kind $n $M $((M*13+n+${{ github.run_number }}*101+${{ matrix.job }}*7919+i*31)) $secs $f 2>/dev/null)
+              r=$(timeout $((secs+30)) ./idls $kind $n $M $((M*13+n+${{ github.run_number }}*101+${{ matrix.job }}*7919+i*31)) $secs $f 2>/dev/null || true)
               echo "$r"
               if [[ $r == FOUND* ]] && python3 verify_hypercube/verify.py $kind $n $f; then M=$((M-1)); else rm -f $f; break; fi
             done; }
