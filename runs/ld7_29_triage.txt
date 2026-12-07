@@ -82,3 +82,4 @@
 7 4,0 TIMEOUT
 7 5,0 TIMEOUT
 7 6,0 TIMEOUT
+# cube test 2026-12-07: subcase (k=1, m=0,0) split on vertices 14,22,42,82 (16 cubes): all 16 time out at 60 s locally -> 4-vertex cubing gives no traction

@@ -59,6 +59,13 @@ if "--maxdeg" in sys.argv:
         enc = CardEnc.atmost(lits=nb, bound=k, top_id=top, encoding=EncType.seqcounter)
         top = max(top, enc.nv)
         for c in enc.clauses: allc.append(c + [-(v + 1)])
+if "--cube" in sys.argv:
+    # extra branching: comma-separated vertices and a bit pattern; each pattern fixes those vertices
+    # (all 2^d patterns together cover the space, so the split is complete).
+    vs, pat = sys.argv[sys.argv.index("--cube") + 1].split(":")
+    vs = [int(x) for x in vs.split(",")]
+    for i, v in enumerate(vs):
+        allc.append([v + 1] if (int(pat) >> i) & 1 else [-(v + 1)])
 proof = sys.argv[sys.argv.index("--proof") + 1] if "--proof" in sys.argv else None
 t = time.time()
 with Solver(name="cadical195", bootstrap_with=allc, with_proof=bool(proof)) as s:
