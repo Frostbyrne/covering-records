@@ -2,14 +2,14 @@ name: perm
 on:
   workflow_dispatch:
     inputs:
-      seconds: {default: "19000"}
+      seconds: {default: "1500"}
 jobs:
   search:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         cell: ["8 4","8 5","9 4","9 5","9 6","9 7","9 8","10 5","10 6","10 7","10 8","10 9"]
     steps:

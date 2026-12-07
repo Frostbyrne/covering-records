@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       shards: {description: "number of shards", default: "20"}
-      seconds: {description: "search seconds per shard (wall)", default: "19000"}
+      seconds: {description: "search seconds per shard (wall)", default: "1500"}
       cells: {description: "cells file", default: "cells.json"}
 jobs:
   setup:
@@ -16,10 +16,10 @@ jobs:
   search:
     needs: setup
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         shard: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:

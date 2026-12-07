@@ -15,29 +15,22 @@ static uint64_t rs;
 static inline uint64_t rnd(void){ rs ^= rs<<13; rs ^= rs>>7; rs ^= rs<<17; return rs; }
 
 static int n,R,m,S; static uint32_t N;
-static uint32_t col[64];
+static uint32_t col[64]; static int Q=2; static int ncol; // ncol = n (q=2) or 2n (q=4)
 static uint32_t *D; static int nd; static uint8_t *inD;
 static uint16_t *cnt; static int32_t *sumslot; static uint32_t *w; static int32_t *slotof;
 static uint32_t *code; static int64_t *loss; static int64_t *addtime; static uint32_t *remtime;
 static uint32_t *unc,*uncpos; static int64_t nunc;
 
-static void buildD(void){
-  memset(inD,0,N); nd=0;
-  // enumerate subsets of size <= R via recursion
-  int idx[16]; uint32_t acc[17]; acc[0]=0;
-  inD[0]=1; D[nd++]=0;
-  // iterative combination enumeration for each size
-  for(int k=1;k<=R;k++){
-    for(int i=0;i<k;i++) idx[i]=i;
-    for(;;){
-      uint32_t v=0; for(int i=0;i<k;i++) v^=col[idx[i]];
-      if(!inD[v]){inD[v]=1; D[nd++]=v;}
-      int i=k-1; while(i>=0 && idx[i]==n-k+i) i--;
-      if(i<0)break; idx[i]++; for(int j=i+1;j<k;j++) idx[j]=idx[j-1]+1;
-    }
-  }
-  (void)acc;
+static uint32_t val(int i,int c){ // c-th nonzero value of coordinate i
+  if(Q==2) return col[i];
+  return c==0?col[2*i]:(c==1?col[2*i+1]:(col[2*i]^col[2*i+1])); }
+static int nv(void){ return Q==2?1:3; }
+static void rec(int start,int left,uint32_t acc){
+  if(!inD[acc]){inD[acc]=1; D[nd++]=acc;}
+  if(!left) return;
+  for(int i=start;i<n;i++) for(int c=0;c<nv();c++) rec(i+1,left-1,acc^val(i,c));
 }
+static void buildD(void){ memset(inD,0,N); nd=0; rec(0,R,0); }
 static inline void unc_add(uint32_t y){ uncpos[y]=nunc; unc[nunc++]=y; }
 static inline void unc_del(uint32_t y){ uint32_t p=uncpos[y]; uint32_t last=unc[--nunc]; unc[p]=last; uncpos[last]=p; }
 static void add_cw(int s, uint32_t v){
@@ -85,11 +78,11 @@ static int ls(int64_t steps){
   }
   return nunc==0;
 }
-static int rank_of(void){ uint32_t b[32]={0}; int r=0; for(int i=0;i<n;i++){ uint32_t v=col[i]; for(int j=m-1;j>=0;j--) if(v>>j&1){ if(!b[j]){b[j]=v;r++;break;} v^=b[j]; } } return r; }
+static int rank_of(void){ uint32_t b[32]={0}; int r=0; for(int i=0;i<ncol;i++){ uint32_t v=col[i]; for(int j=m-1;j>=0;j--) if(v>>j&1){ if(!b[j]){b[j]=v;r++;break;} v^=b[j]; } } return r; }
 
 int main(int argc,char**argv){
   if(argc<8){fprintf(stderr,"usage: mat n R m s seed seconds outfile [K]\n");return 1;}
-  n=atoi(argv[1]);R=atoi(argv[2]);m=atoi(argv[3]);S=atoi(argv[4]); rs=strtoull(argv[5],0,10)*0x9E3779B97F4A7C15ULL+1; double tl=atof(argv[6]);
+  n=atoi(argv[1]);R=atoi(argv[2]); if(getenv("Q")) Q=atoi(getenv("Q")); ncol = Q==2? n : 2*n;m=atoi(argv[3]);S=atoi(argv[4]); rs=strtoull(argv[5],0,10)*0x9E3779B97F4A7C15ULL+1; double tl=atof(argv[6]);
   if(argc>8)K=atoi(argv[8]);
   N=1u<<m;
   D=malloc(N*4); inD=malloc(N); cnt=malloc(N*2); sumslot=malloc(N*4); w=malloc(N*4); slotof=malloc(N*4);
@@ -97,7 +90,7 @@ int main(int argc,char**argv){
   code=malloc((S+1)*4); loss=calloc(S+1,8); addtime=calloc(S+1,8);
   for(uint32_t i=0;i<N;i++) w[i]=1;
   // random H with full rank
-  do { for(int i=0;i<n;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank_of()<m);
+  do { for(int i=0;i<ncol;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank_of()<m);
   buildD(); reset_state();
   for(int s=0;s<S;s++){ uint32_t v; do v=rnd()%N; while(slotof[v]>=0); add_cw(s,v); }
   double t0=now(); int64_t inner = 2000 + 20LL*S;
@@ -105,7 +98,7 @@ int main(int argc,char**argv){
   while(now()-t0<tl){
     if(ls(inner)) break;
     // try a column move: replace column i by random nonzero vector; accept if after LS uncovered not worse
-    int i=rnd()%n; uint32_t old=col[i];
+    int i=rnd()%ncol; uint32_t old=col[i];
     int64_t before=nunc;
     uint32_t nv; do nv=rnd()%N; while(!nv);
     col[i]=nv;
@@ -118,9 +111,9 @@ int main(int argc,char**argv){
     (void)cur;
   }
   if(nunc==0){
-    FILE*f=fopen(argv[7],"w"); fprintf(f,"%d %d %d %d\n",n,m,R,S);
-    for(int i=0;i<n;i++) fprintf(f,"%u\n",col[i]); for(int s=0;s<S;s++) fprintf(f,"%u\n",code[s]); fclose(f);
-    printf("FOUND n=%d R=%d m=%d s=%d size=%lld t=%.1f\n",n,R,m,S,(long long)S<<(n-m),now()-t0); return 0;
+    FILE*f=fopen(argv[7],"w"); fprintf(f,"%d %d %d %d %d\n",n,m,R,S,Q);
+    for(int i=0;i<ncol;i++) fprintf(f,"%u\n",col[i]); for(int s=0;s<S;s++) fprintf(f,"%u\n",code[s]); fclose(f);
+    printf("FOUND q=%d n=%d R=%d m=%d s=%d size=%lld t=%.1f\n",Q,n,R,m,S,(long long)S<<(ncol-m),now()-t0); return 0;
   }
   printf("FAIL n=%d R=%d m=%d s=%d unc=%lld t=%.1f\n",n,R,m,S,(long long)nunc,now()-t0); return 2;
 }
