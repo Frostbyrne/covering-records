@@ -1,0 +1,8 @@
+cov
+out/
+logs/
+runs/
+summary_*.txt
+data/*.pdf
+data/*.htm*
+__pycache__/

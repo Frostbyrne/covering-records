@@ -1,0 +1,116 @@
+q,bound_side,tag,meaning
+2,lower,(unmarked),trivial
+2,lower,b,"(Taussky-Todd, 1948)"
+2,lower,c,"(Stanton–Kalbfleisch, 1968 and 1969)"
+2,lower,d,"(Bhandari–Chanduka–Lal, 1998)"
+2,lower,f,"(van Wee, 1988)"
+2,lower,g,"(Cohen–Lobstein–Sloane, 1986)"
+2,lower,h,perfect code
+2,lower,i,"(Bertolo–Östergård–Weakly, 2004)"
+2,lower,j,"(Östergård, 2005)"
+2,lower,l,"(Habsieger, 1997)"
+2,lower,m,"(Honkala, 1991)"
+2,lower,n,"(Li–Chen, 1994)"
+2,lower,o,"(Östergård–Blass, 2001)"
+2,lower,p,"(Östergård–Weakly, 2000)"
+2,lower,q,"(Kéri–Östergård, 2003–2006)"
+2,lower,r,"(Habsieger–Plagne, 2000)"
+2,lower,s,"(Zhang, 1991)"
+2,lower,t,"(Zhang–Lo, 1992)"
+2,lower,u,"(Kéri, 2006)"
+2,lower,v,"(Plagne, 2008)"
+2,lower,w,"(Kéri, 2009)"
+2,lower,x,"(Lang–Quistorff–Schneider, 2006)"
+2,lower,y,"(Haas, 2007–2008)"
+2,lower,z,"(Blass–Litsyn, 1998 and 1999)"
+2,upper,(unmarked),trivial
+2,upper,b,"(Taussky-Todd, 1948)"
+2,upper,c,"(Stanton–Kalbfleisch, 1968)"
+2,upper,d,"(Etzion–Greenberg, 1993)"
+2,upper,f,"(van Wee, 1988)"
+2,upper,g,"(Cohen–Lobstein–Sloane, 1986)"
+2,upper,h,perfect code
+2,upper,j,"(Wille, 1990 and 1996)"
+2,upper,k,"(Brualdi–Pless, 1990)"
+2,upper,l,"(Cohen–Honkala–Litsyn–Lobstein, 1997)"
+2,upper,m,"(Honkala, 1991)"
+2,upper,n,"(Li–Chen, 1994)"
+2,upper,o,"(Östergård, 1994)"
+2,upper,p,"(Östergård–Weakly, 1999)"
+2,upper,s,"(Hämäläinen–Honkala–Kaikkonen–Litsyn, 1993)"
+2,upper,t,"(Hämäläinen–Honkala–Litsyn–Östergård, 1995)"
+2,upper,u,"(Mollard, 1981)"
+2,upper,v,"(Östergård–Kaikkonen, 1998)"
+2,upper,w,"(Hämäläinen–Rankinen, 1991)"
+2,upper,x,"(Honkala–Hämäläinen, 1988)"
+2,upper,y,"(Graham–Sloane, 1985)"
+2,upper,z,"(Bertolo–Di Pasquale–Santisi, 2006)"
+3,lower,(unmarked),trivial
+3,lower,b,"(Taussky–Todd, 1948)"
+3,lower,c,"(Kamps–van Lint, 1967)"
+3,lower,d,"(Bhandari–Durairajan, 1996)"
+3,lower,e,"(Habsieger, 1996)"
+3,lower,h,perfect code
+3,lower,i,"(Bertolo–Östergård–Weakly, 2004)"
+3,lower,j,"(Haas, 2006)"
+3,lower,k,"(Haas, 2002)"
+3,lower,m,"(Haas–Halupczok–Schlage-Puchta, 2009)"
+3,lower,p,"(Kéri–Östergård, 2003)"
+3,lower,q,"(Kéri–Östergård, 2003–2006)"
+3,lower,r,"(Habsieger–Plagne, 2000)"
+3,lower,t,"(Linderoth–Margot–Thain, 2007)"
+3,lower,u,"(Kéri, 2008–2009)"
+3,lower,w,"(Östergård–Hämäläinen, 1993)"
+3,lower,x,"(Lang–Quistorff–Schneider, 2006)"
+3,lower,y,improved sphere-covering bound
+3,lower,z,"(Blass–Litsyn, 1998)"
+3,upper,(unmarked),trivial
+3,upper,b,"(Taussky–Todd, 1948)"
+3,upper,d,"(Bhandari–Durairajan, 1996)"
+3,upper,h,perfect code
+3,upper,i,"(Bertolo–Östergård–Weakly, 2004)"
+3,upper,m,"(Östergård, 1991 and 1992)"
+3,upper,n,"(Östergård, 1994)"
+3,upper,o,"(Östergård, 1999)"
+3,upper,q,"(Kéri–Östergård, 2003–2006)"
+3,upper,s,"(Blokhuis–Lam, 1984)"
+3,upper,t,"(Di Pasquale–Östergård, 2003)"
+3,upper,u,"(Hämäläinen–Rankinen, 1991)"
+3,upper,v,"(Laarhoven–Aarts–van Lint–Wille, 1989)"
+3,upper,w,"(Östergård–Hämäläinen, 1993)"
+3,upper,x,"(Bertolo–Di Pasquale–Santisi, 2005–2006)"
+3,upper,y,"(Rivas Soriano, 2005,2006,2009)"
+3,upper,z,"(Rivas Soriano, 2011)"
+mix32,lower,(unmarked),"value 1, 2, or 3"
+mix32,lower,a,sphere-covering bound
+mix32,lower,b,van Lint–van Wee (1991)
+mix32,lower,c,Östergård–Hämäläinen (1997)
+mix32,lower,d,Bertolo–Östergård–Weakly (2004)
+mix32,lower,h,"K(t, b, R) ≥ K(t − 1, b + 1, R)"
+mix32,lower,i,"Kolev (1993, 1995)"
+mix32,lower,j,Kolev–Landgev (1994)
+mix32,lower,s,Lang–Quistorff–Schneider (2007)
+mix32,lower,w,Kéri (2003–2008)
+mix32,lower,z,Kéri–Östergård (2003)
+mix32,upper,(unmarked),"value 1, 2, or 3"
+mix32,upper,a,"K(t, b, R) ≤ 2K(t, b − 1, R) or K(t, b, R) ≤ 3K(t − 1, b, R)"
+mix32,upper,b,Hämäläinen–Rankinen (1991)
+mix32,upper,c,Östergård–Hämäläinen (1997)
+mix32,upper,d,Bertolo–Östergård–Weakly (2004)
+mix32,upper,e,Bertolo–(Di Pasquale)–(Rugin)–Santisi (2003–2009)
+mix32,upper,j,Östergård (1991–1994) or Kolev–Landgev (1994)
+mix32,upper,k,Davies–Royle (1997)
+mix32,upper,l,"Hämäläinen–Madsen (1995), Davies–Royle (1997)"
+mix32,upper,m,"Madsen (2006,2010)"
+mix32,upper,n,Madsen (1987)
+mix32,upper,p,Di Nasso (1952)
+mix32,upper,q,Basile (1970)
+mix32,upper,r,Bertolo–Di Pasquale–Santisi–Rivas Soriano (2009)
+mix32,upper,s,"Rivas Soriano (2004–2006,2009)"
+mix32,upper,t,Lozano (2005)
+mix32,upper,u,Hämäläinen and Rivas Soriano (2009)
+mix32,upper,v,Hämäläinen (1987–2009)
+mix32,upper,w,Kéri (2003–2008)
+mix32,upper,x,amalgamated direct sum with a repetition code
+mix32,upper,y,Rivas Soriano (2011)
+mix32,upper,z,Kéri–Östergård (2003)

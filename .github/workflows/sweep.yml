@@ -1,0 +1,39 @@
+name: sweep
+on:
+  workflow_dispatch:
+    inputs:
+      shards: {description: "number of shards", default: "20"}
+      seconds: {description: "search seconds per shard (wall)", default: "19000"}
+      cells: {description: "cells file", default: "cells.json"}
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: echo "matrix=$(python3 -c "import json;print(json.dumps(list(range(${{ inputs.shards }}))))")" >> $GITHUB_OUTPUT
+  search:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: gcc -O3 -march=native -o cov src/cov.c
+      - run: python3 tools/run_shard.py ${{ matrix.shard }} ${{ inputs.shards }} ${{ inputs.seconds }} 4 ${{ inputs.cells }}
+      - name: verify improvements
+        run: |
+          pip install numpy >/dev/null 2>&1 || true
+          grep IMPROVED summary_*.txt || echo "no improvements"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            out/
+            logs/
+            summary_*.txt
