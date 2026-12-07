@@ -1,8 +1,8 @@
-tools/ld_split.py 7 29 1 0,0 --maxdeg --m 
-tools/ld_split.py 7 29 2 1,0 --maxdeg --m 
-tools/ld_split.py 7 29 3 1,1 --maxdeg --m 
-tools/ld_split.py 7 29 4 2,1 --maxdeg --m 
-tools/ld_split.py 7 29 5 2,2 --maxdeg --m 
-tools/ld_split.py 7 29 6 4,1 --maxdeg --m 
-tools/ld_split.py 7 29 7 6,0 --maxdeg --m 
-tools/ld_split.py 7 29 7 0,0 --maxdeg --m 
+tools/ld_split.py 7 29 1 --maxdeg --m 0,0
+tools/ld_split.py 7 29 2 --maxdeg --m 1,0
+tools/ld_split.py 7 29 3 --maxdeg --m 1,1
+tools/ld_split.py 7 29 4 --maxdeg --m 2,1
+tools/ld_split.py 7 29 5 --maxdeg --m 2,2
+tools/ld_split.py 7 29 6 --maxdeg --m 4,1
+tools/ld_split.py 7 29 7 --maxdeg --m 6,0
+tools/ld_split.py 7 29 7 --maxdeg --m 0,0
