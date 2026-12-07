@@ -56,7 +56,7 @@ The 30-word Q<sub>7</sub> code was also reached independently by integer program
 
 ### What we tried that did not work (so others need not repeat it)
 
-- γ<sup>LD</sup>(Q<sub>7</sub>) ≤ 29: local search gets within one violation in many runs. Eight symmetry-split SAT cases (0 is a codeword, and k of its neighbours are codewords, k = 0..7) each timed out after 27 minutes ([`tools/ld_split.py`](tools/ld_split.py)). So the exact value (28, 29 or 30) remains open.
+- γ<sup>LD</sup>(Q<sub>7</sub>) ≤ 29: local search gets within one violation in many runs. Eight symmetry-split SAT cases (0 is a codeword, and k of its neighbours are codewords, k = 0..7) each timed out after 27 minutes ([`tools/ld_split.py`](tools/ld_split.py)). A second round added lex-leader symmetry breaking (coordinate swaps inside each block) and the WLOG that vertex 0 has the most codeword neighbours. On Q<sub>6</sub> it reproduces γ<sup>LD</sup>(Q<sub>6</sub>) ≥ 16 in seconds, and it settles the k = 0 case for Q<sub>7</sub> (2 s), but k = 1..7 still time out at 27 minutes. So the exact value (28, 29 or 30) remains open.
 - The next sizes 55 (Q<sub>8</sub>), 105 (Q<sub>9</sub>) and 200 (Q<sub>10</sub>): repeated 27-minute runs end 3–5 violations short.
 - n = 11–14 from random starts: hundreds of violations at the table sizes (320, 640, 1280, 2550). These cells need a structured warm start.
 - Radius 2 and 3 identifying codes: we found no code below the 2007 table values. We also could not reach the 2010 tables that may be current, so we make no claims there.

@@ -10,10 +10,10 @@ https://github.com/Frostbyrne/covering-records
 | # | target | channel | status | date |
 |---|---|---|---|---|
 | 1 | Bibliography of identifying / locating-dominating codes (maintained by Devin Jean) | GitHub issue https://github.com/dragazo/bibdom/issues/1 | filed, open | 2026-12-07 |
-| 2 | Authors of the bounds table (V. Junnila, T. Laihonen, T. Lehtilä, University of Turku) | email (drafted; needs the user's mail account, so not sent) | drafted | 2026-12-07 |
+| 2 | Authors of the bounds table (V. Junnila, T. Laihonen, T. Lehtilä, University of Turku) | email to viljun@utu.fi, terolai@utu.fi, tuomoleh@gmail.com (addresses from the arXiv PDFs) | sent by monitor outreach fork | 2026-12-07 |
 | 3 | GitHub release v1.0 + Pages write-up | https://github.com/Frostbyrne/covering-records/releases/tag/v1.0 , https://frostbyrne.github.io/covering-records/ | published | 2026-12-07 |
 
-### Draft email for item 2 (not sent: sending would use the account owner's personal mailbox)
+### Email for item 2 (sent 2026-12-07 by the monitor outreach process; text below)
 
 To: the corresponding authors of arXiv:2102.05537 / arXiv:2302.13351 (addresses on the papers)
 
