@@ -3,7 +3,14 @@ message: "If you use these codes or bounds, please cite this repository."
 title: "New upper bounds for locating-dominating codes in binary hypercubes, with verifiable certificates"
 authors:
   - name: "Frostbyrne"
+version: "1.0.1"
+date-released: "2026-12-07"
 repository-code: "https://github.com/Frostbyrne/covering-records"
 license: MIT
-date-released: 2026-12-07
-keywords: [locating-dominating codes, identifying codes, hypercube, binary Hamming space, covering codes, combinatorics]
+keywords:
+  - locating-dominating codes
+  - identifying codes
+  - hypercube
+  - binary Hamming space
+  - covering codes
+  - combinatorics

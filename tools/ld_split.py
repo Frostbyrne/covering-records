@@ -24,6 +24,14 @@ allc = cls + card.clauses
 top = card.nv
 if "--nosb" not in sys.argv:
     blocks = [list(range(k)), list(range(k, n))]
+    if "--m" in sys.argv:
+        # refine for k=1: among e0+ej (j=1..n-1) exactly the first m are codewords
+        assert k == 1
+        m = int(sys.argv[sys.argv.index("--m") + 1])
+        for j in range(1, n):
+            v = 1 | (1 << j)
+            allc.append([v + 1] if j <= m else [-(v + 1)])
+        blocks = [[0], list(range(1, m + 1)), list(range(m + 1, n))]
     for blk in blocks:
         for a, b in itertools.combinations(blk, 2):
             def sw(v):
