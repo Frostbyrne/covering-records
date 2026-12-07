@@ -12,7 +12,7 @@ per = total * procs / max(1, len(mine))
 def safe(name): return re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_")
 def run(c):
     K = int(min(64, max(8, 200000 // c["ball"])))
-    start = c.get("start", c["upper"])
+    start = c.get("start", c["upper"] + max(1, c["upper"] // 12))
     seed = c.get("seed", 1000 * shard + 7)
     pre = f"out/{safe(c['name'])}"
     cmd = ["./cov", c["radices"], str(c["R"]), str(start), str(seed), str(per), pre, str(K), str(c["lower"])]
