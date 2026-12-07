@@ -22,7 +22,7 @@ jobs:
               f=out/${K}_Q${n}_${M}.txt
               r=$(timeout $((secs+30)) ./idls $kind $n $M $((M*13+n+${{ github.run_number }}*101+${{ matrix.job }}*7919+i*31)) $secs $f 2>/dev/null || true)
               echo "$r"
-              if [[ $r == FOUND* ]] && python3 verify_hypercube/verify.py $kind $n $f; then M=$((M-1)); else rm -f $f; break; fi
+              if [[ $r == FOUND* ]] && python3 verify_hypercube/verify.py $kind $n $f; then M=$((M-step)); else rm -f $f; break; fi
             done; }
           i=0
           while read kind n start stop secs step; do
