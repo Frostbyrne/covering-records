@@ -56,7 +56,7 @@ static void bb(bs_t P, int64_t cur, bs_t S){
 int main(int argc,char**argv){
   if(argc<6){fprintf(stderr,"usage: porb n d seed seconds outfile [maxG]\n");return 1;}
   n=atoi(argv[1]); d=atoi(argv[2]); rs=strtoull(argv[3],0,10)*0x9E3779B97F4A7C15ULL+3; double tl=atof(argv[4]);
-  int maxG = argc>6? atoi(argv[6]) : 2000;
+  int maxG = argc>6? atoi(argv[6]) : 2000; int minG = argc>7? atoi(argv[7]) : 1;
   fact[0]=1; for(int i=1;i<=n;i++) fact[i]=fact[i-1]*i; NF=fact[n];
   uint8_t id[16]; for(int i=0;i<n;i++) id[i]=i;
   C=malloc(sizeof(*C)*400000); nc=0; uint8_t p[16];
@@ -68,13 +68,20 @@ int main(int argc,char**argv){
   while(now()-t0<tl){
     trial++;
     // generators: 1-2 pairs (a,b); action x -> a x b^{-1}
-    int ng=1+rnd()%2; uint8_t A[2][16],Bi[2][16];
+    int ng=1+rnd()%3; uint8_t A[3][16],Bi[3][16];
     for(int g=0;g<ng;g++){ uint8_t b[16]; int t=rnd()%4;
       if(t==0){ randgen(A[g]); memcpy(b,id,16); }          // left only
       else if(t==1){ memcpy(A[g],id,16); randgen(b); }     // right only
       else if(t==2){ randgen(A[g]); memcpy(b,A[g],16); }    // conjugation
       else { randgen(A[g]); randgen(b); }
       inverse(b,Bi[g]); }
+    // quick group-size filter: orbit of the identity
+    if(minG>1){ int64_t qh=0,qt=0; static int64_t *seen=NULL; static int32_t *mark=NULL; static int32_t stamp=0;
+      if(!mark){ mark=calloc(NF,4); seen=malloc(sizeof(int64_t)*(maxG+16)); } stamp++;
+      int64_t r0=rank_of(id); seen[qt++]=r0; mark[r0]=stamp; int over=0;
+      while(qh<qt && !over){ int64_t x=seen[qh++]; uint8_t xp[16],t1[16],t2[16]; unrank(x,xp);
+        for(int g=0;g<ng;g++){ compose(A[g],xp,t1); compose(t1,Bi[g],t2); int64_t y=rank_of(t2); if(mark[y]!=stamp){ mark[y]=stamp; if(qt>=maxG){over=1;break;} seen[qt++]=y; } } }
+      if(over || qt<minG) continue; }
     // orbits
     for(int64_t i=0;i<NF;i++) orb[i]=-1;
     norb=0; int bad=0;

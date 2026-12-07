@@ -90,25 +90,32 @@ int main(int argc,char**argv){
   code=malloc((S+1)*4); loss=calloc(S+1,8); addtime=calloc(S+1,8);
   for(uint32_t i=0;i<N;i++) w[i]=1;
   // random H with full rank
-  do { for(int i=0;i<ncol;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank_of()<m);
+  if(getenv("HFILE")){ FILE*hf=fopen(getenv("HFILE"),"r"); for(int i=0;i<ncol;i++) if(fscanf(hf,"%u",&col[i])!=1) return 3; fclose(hf); }
+  else do { for(int i=0;i<ncol;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank_of()<m);
+  int fixH = getenv("FIXH")!=NULL;
   buildD(); reset_state();
   for(int s=0;s<S;s++){ uint32_t v; do v=rnd()%N; while(slotof[v]>=0); add_cw(s,v); }
   double t0=now(); int64_t inner = 2000 + 20LL*S;
   int64_t cur = 1LL<<62; int64_t outer=0;
+  int64_t Sls = getenv("SLS")? atoll(getenv("SLS")) : 300;
+  int ncm = getenv("NCM")? atoi(getenv("NCM")) : 20;
   while(now()-t0<tl){
-    if(ls(inner)) break;
-    // try a column move: replace column i by random nonzero vector; accept if after LS uncovered not worse
-    int i=rnd()%ncol; uint32_t old=col[i];
-    int64_t before=nunc;
-    uint32_t nv; do nv=rnd()%N; while(!nv);
-    col[i]=nv;
-    if(rank_of()<m){ col[i]=old; continue; }
-    buildD(); rebuild();
-    if(ls(inner)) break;
+    if(ls(Sls)) break;
+    if(fixH) continue;
+    for(int k=0;k<ncm;k++){
+      int i=rnd()%ncol; uint32_t old=col[i];
+      uint32_t nv2 = (rnd()%4==0)? (uint32_t)(rnd()%N) : (old ^ (1u<<(rnd()%m)));
+      if(!nv2) continue;
+      int64_t before=nunc;
+      col[i]=nv2;
+      if(rank_of()<m){ col[i]=old; continue; }
+      buildD(); rebuild();
+      if((int64_t)nunc > before + ((rnd()%16==0)?1:0)){ col[i]=old; buildD(); rebuild(); }
+      if(nunc==0) break;
+    }
+    if(nunc==0) break;
     outer++;
-    if((int64_t)nunc > before + (int64_t)(rnd()%3)){ col[i]=old; buildD(); rebuild(); }
-    if((outer&255)==0) fprintf(stderr,"outer %lld unc %lld |D|=%d t=%.0f\n",(long long)outer,(long long)nunc,nd,now()-t0);
-    (void)cur;
+    if((outer&1023)==0) fprintf(stderr,"outer %lld unc %lld |D|=%d t=%.0f\n",(long long)outer,(long long)nunc,nd,now()-t0);
   }
   if(nunc==0){
     FILE*f=fopen(argv[7],"w"); fprintf(f,"%d %d %d %d %d\n",n,m,R,S,Q);
