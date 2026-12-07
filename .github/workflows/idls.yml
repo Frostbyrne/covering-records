@@ -1,0 +1,35 @@
+name: idls
+on:
+  workflow_dispatch:
+    inputs:
+      list: {default: "lists/idls.txt"}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        job: [0, 1]
+    steps:
+      - uses: actions/checkout@v5
+      - run: gcc -O3 -march=native -o idls src/idls.c
+      - run: |
+          mkdir -p out
+          desc() { kind=$1; n=$2; M=$3; stop=$4; secs=$5; K=$(echo $kind | tr a-z A-Z)
+            while [ $M -ge $stop ]; do
+              f=out/${K}_Q${n}_${M}.txt
+              r=$(timeout $((secs+30)) ./idls $kind $n $M $((M*13+n+${{ github.run_number }})) $secs $f 2>/dev/null)
+              echo "$r"
+              if [[ $r == FOUND* ]] && python3 verify_hypercube/verify.py $kind $n $f; then M=$((M-1)); else rm -f $f; break; fi
+            done; }
+          i=0
+          while read kind n start stop secs; do
+            if [ $((i % 2)) -eq ${{ matrix.job }} ]; then desc $kind $n $start $stop $secs > out/log_$i.txt 2>&1 & fi
+            i=$((i+1))
+          done < ${{ inputs.list }}
+          wait; cat out/log_*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "idls-${{ matrix.job }}", path: out/}
