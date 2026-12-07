@@ -119,7 +119,9 @@ int main(int argc, char**argv){
   EX = argc>9 ? atoi(argv[9]) : 0; ballb3=malloc(sizeof(int64_t)*bsz);
   if(EX){ gainarr=malloc(N*8); for(int64_t i=0;i<N;i++) gainarr[i]=bsz; }
   // greedy-ish init: random uncovered point's ball, pick best of K
-  for(int s2=0;s2<M;s2++){
+  int s2start=0;
+  if(argc>10){ FILE*fi=fopen(argv[10],"r"); char line[256]; while(s2start<M && fgets(line,sizeof line,fi)){ if((int)strlen(line)<n) continue; int64_t v=0; for(int i=n-1;i>=0;i--) v=v*rad[i]+(line[i]-'0'); if(slotof[v]<0){ add_cw(s2start,v,buf); s2start++; } } fclose(fi); fprintf(stderr,"loaded %d words, unc=%lld\n",s2start,(long long)nunc); }
+  for(int s2=s2start;s2<M;s2++){
     int64_t best=-1,bg=-1;
     if(nunc==0){ int64_t v; do v=rnd()%N; while(slotof[v]>=0); best=v; }
     else for(int t=0;t<K;t++){ int64_t x=unc[rnd()%nunc]; ball(x,buf2); int64_t v=buf2[rnd()%bsz]; if(slotof[v]>=0)continue; int64_t g=gain_of(v,buf); if(g>bg){bg=g;best=v;} }

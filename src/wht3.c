@@ -91,10 +91,11 @@ int main(int argc,char**argv){
     // random order, keep S of them
     for(int j=s0-1;j>0;j--){ int r=rnd()%(j+1); uint32_t t=tmp[j]; tmp[j]=tmp[r]; tmp[r]=t; }
     int ss=0; for(int j=0;j<s0 && ss<S;j++) syn[ss++]=tmp[j];
-    while(ss<S) syn[ss++]=rnd()%N; }
-  else { do { for(int i=0;i<n;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank3()<m); for(int s=0;s<S;s++) syn[s]=rnd()%N; }
+    while(ss<S){ uint32_t v=rnd()%N; int dup=0; for(int u=0;u<ss;u++) if(syn[u]==v){dup=1;break;} if(!dup) syn[ss++]=v; } }
+  else { do { for(int i=0;i<n;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank3()<m); for(int s=0;s<S;s++){ uint32_t v; int dup; do{ v=rnd()%N; dup=0; for(int u=0;u<s;u++) if(syn[u]==v){dup=1;break;} }while(dup); syn[s]=v; } }
   int64_t *tabuC=calloc(n,8), *tabuS=calloc(S,8); int tc=2+n/4, ts=2+S/4; int TOPK=6;
   int64_t best=uncov_count(); double t0=now(); int64_t it=0;
+  static uint32_t bcol[64], bsyn[8192]; memcpy(bcol,col,sizeof col); memcpy(bsyn,syn,sizeof(uint32_t)*S);
   fprintf(stderr,"n=%d R=%d m=%d s=%d N=%u start unc=%lld\n",n,R,m,S,N,(long long)best);
   while(best>0 && now()-t0<tl){
     it++;
@@ -139,11 +140,13 @@ int main(int argc,char**argv){
     if(btype==0){ col[bidx]=bval; tabuC[bidx]=it; } else { syn[bidx]=bval; tabuS[bidx]=it; }
     int64_t u=uncov_count();
     for(uint32_t y=0;y<N;y++) if(!mk[y]) w[y]++;
-    if(u<best){ best=u; fprintf(stderr,"it %lld unc %lld t=%.1f\n",(long long)it,(long long)u,now()-t0); }
+    if(u<best){ best=u; memcpy(bcol,col,sizeof col); memcpy(bsyn,syn,sizeof(uint32_t)*S); fprintf(stderr,"it %lld unc %lld t=%.1f\n",(long long)it,(long long)u,now()-t0); }
   }
   if(best==0){ FILE*fo=fopen(argv[7],"w"); fprintf(fo,"%d %d %d %d 3\n",n,m,R,S);
     for(int i=0;i<n;i++) fprintf(fo,"%u\n",col[i]); for(int s=0;s<S;s++) fprintf(fo,"%u\n",syn[s]); fclose(fo);
     long long size=S; for(int i=0;i<n-m;i++) size*=3;
     printf("FOUND q=3 n=%d R=%d m=%d s=%d size=%lld it=%lld t=%.1f\n",n,R,m,S,size,(long long)it,now()-t0); return 0; }
+  { char fn[600]; snprintf(fn,sizeof fn,"%s.best",argv[7]); FILE*fo=fopen(fn,"w"); fprintf(fo,"%d %d %d %d 3\n",n,m,R,S);
+    for(int i=0;i<n;i++) fprintf(fo,"%u\n",bcol[i]); for(int s2=0;s2<S;s2++) fprintf(fo,"%u\n",bsyn[s2]); fclose(fo); }
   printf("FAIL q=3 n=%d R=%d m=%d s=%d best_unc=%lld it=%lld t=%.1f\n",n,R,m,S,(long long)best,(long long)it,now()-t0); return 2;
 }
