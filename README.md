@@ -14,8 +14,8 @@ sets I(u) = N[u] ∩ C ≠ I(v) = N[v] ∩ C, where N[u] is the closed radius-1 
 |--:|:--|:--|:--|
 | 7 | 28 – 32 | **30** | [`certs/hypercube/LD_Q7_30.txt`](certs/hypercube/LD_Q7_30.txt) |
 | 8 | 50 – 61 | **56** | [`certs/hypercube/LD_Q8_56.txt`](certs/hypercube/LD_Q8_56.txt) |
-| 9 | 91 – 112 | **108** | [`certs/hypercube/LD_Q9_108.txt`](certs/hypercube/LD_Q9_108.txt) |
-| 10 | 171 – 208 | **203** | [`certs/hypercube/LD_Q10_203.txt`](certs/hypercube/LD_Q10_203.txt) |
+| 9 | 91 – 112 | **107** | [`certs/hypercube/LD_Q9_107.txt`](certs/hypercube/LD_Q9_107.txt) |
+| 10 | 171 – 208 | **202** | [`certs/hypercube/LD_Q10_202.txt`](certs/hypercube/LD_Q10_202.txt) |
 
 The previous bounds are Table 1 of J. Junnila, T. Laihonen, T. Lehtilä, *Improved lower bound for
 locating-dominating codes in binary Hamming spaces*, Designs, Codes and Cryptography (2021),
@@ -34,8 +34,8 @@ A certificate is a whitespace-separated list of vertices, given as integers 0 �
 coordinate i.
 
 ```
-python3 verify_hypercube/verify.py ld 10 certs/hypercube/LD_Q10_203.txt    # VALID ld n=10 size=203
-python3 tools/check_idcode.py      ld 10 @certs/hypercube/LD_Q10_203.txt   # OK kind=ld n=10 size=203
+python3 verify_hypercube/verify.py ld 10 certs/hypercube/LD_Q10_202.txt    # VALID ld n=10 size=202
+python3 tools/check_idcode.py      ld 10 @certs/hypercube/LD_Q10_202.txt   # OK kind=ld n=10 size=202
 python3 verify_hypercube/verify.py selftest
 ```
 
