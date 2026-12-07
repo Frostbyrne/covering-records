@@ -1,0 +1,30 @@
+name: sat
+on:
+  workflow_dispatch:
+    inputs:
+      list: {default: "lists/sat_ld7.txt"}
+      seconds: {default: "1600"}
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        job: [0, 1]
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install python-sat >/dev/null
+      - run: |
+          mkdir -p out; i=0
+          while read -r line; do
+            if [ $((i % 2)) -eq ${{ matrix.job }} ]; then
+              ( timeout ${{ inputs.seconds }} python3 $line > out/r_$i.txt 2>&1 || echo "TIMEOUT/ERR $line" >> out/r_$i.txt ) &
+            fi
+            i=$((i+1))
+          done < ${{ inputs.list }}
+          wait || true; cat out/r_*.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "sat-${{ matrix.job }}", path: out/}
