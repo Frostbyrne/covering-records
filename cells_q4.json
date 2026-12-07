@@ -1,0 +1,292 @@
+[
+{
+"name": "K4(6,1)",
+"radices": "4,4,4,4,4,4",
+"R": 1,
+"lower": 228,
+"upper": 256,
+"N": 4096,
+"ball": 19,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(7,1)",
+"radices": "4,4,4,4,4,4,4",
+"R": 1,
+"lower": 762,
+"upper": 992,
+"N": 16384,
+"ball": 22,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(8,1)",
+"radices": "4,4,4,4,4,4,4,4",
+"R": 1,
+"lower": 2731,
+"upper": 3456,
+"N": 65536,
+"ball": 25,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(9,1)",
+"radices": "4,4,4,4,4,4,4,4,4",
+"R": 1,
+"lower": 9368,
+"upper": 12288,
+"N": 262144,
+"ball": 28,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(10,1)",
+"radices": "4,4,4,4,4,4,4,4,4,4",
+"R": 1,
+"lower": 34953,
+"upper": 49152,
+"N": 1048576,
+"ball": 31,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,1)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 1,
+"lower": 123846,
+"upper": 131072,
+"N": 4194304,
+"ball": 34,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(6,2)",
+"radices": "4,4,4,4,4,4",
+"R": 2,
+"lower": 32,
+"upper": 52,
+"N": 4096,
+"ball": 154,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(7,2)",
+"radices": "4,4,4,4,4,4,4",
+"R": 2,
+"lower": 84,
+"upper": 128,
+"N": 16384,
+"ball": 211,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(8,2)",
+"radices": "4,4,4,4,4,4,4,4",
+"R": 2,
+"lower": 240,
+"upper": 352,
+"N": 65536,
+"ball": 277,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(9,2)",
+"radices": "4,4,4,4,4,4,4,4,4",
+"R": 2,
+"lower": 751,
+"upper": 1024,
+"N": 262144,
+"ball": 352,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(10,2)",
+"radices": "4,4,4,4,4,4,4,4,4,4",
+"R": 2,
+"lower": 2412,
+"upper": 4096,
+"N": 1048576,
+"ball": 436,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,2)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 2,
+"lower": 7974,
+"upper": 15872,
+"N": 4194304,
+"ball": 529,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(6,3)",
+"radices": "4,4,4,4,4,4",
+"R": 3,
+"lower": 11,
+"upper": 14,
+"N": 4096,
+"ball": 694,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(7,3)",
+"radices": "4,4,4,4,4,4,4",
+"R": 3,
+"lower": 19,
+"upper": 32,
+"N": 16384,
+"ball": 1156,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(8,3)",
+"radices": "4,4,4,4,4,4,4,4",
+"R": 3,
+"lower": 44,
+"upper": 96,
+"N": 65536,
+"ball": 1789,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(9,3)",
+"radices": "4,4,4,4,4,4,4,4,4",
+"R": 3,
+"lower": 110,
+"upper": 256,
+"N": 262144,
+"ball": 2620,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(10,3)",
+"radices": "4,4,4,4,4,4,4,4,4,4",
+"R": 3,
+"lower": 313,
+"upper": 832,
+"N": 1048576,
+"ball": 3676,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,3)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 3,
+"lower": 849,
+"upper": 2048,
+"N": 4194304,
+"ball": 4984,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(7,4)",
+"radices": "4,4,4,4,4,4,4",
+"R": 4,
+"lower": 9,
+"upper": 10,
+"N": 16384,
+"ball": 3991,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(8,4)",
+"radices": "4,4,4,4,4,4,4,4",
+"R": 4,
+"lower": 13,
+"upper": 28,
+"N": 65536,
+"ball": 7459,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(9,4)",
+"radices": "4,4,4,4,4,4,4,4,4",
+"R": 4,
+"lower": 26,
+"upper": 64,
+"N": 262144,
+"ball": 12826,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(10,4)",
+"radices": "4,4,4,4,4,4,4,4,4,4",
+"R": 4,
+"lower": 59,
+"upper": 208,
+"N": 1048576,
+"ball": 20686,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,4)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 4,
+"lower": 148,
+"upper": 512,
+"N": 4194304,
+"ball": 31714,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(9,5)",
+"radices": "4,4,4,4,4,4,4,4,4",
+"R": 5,
+"lower": 10,
+"upper": 16,
+"N": 262144,
+"ball": 43444,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(10,5)",
+"radices": "4,4,4,4,4,4,4,4,4,4",
+"R": 5,
+"lower": 18,
+"upper": 54,
+"N": 1048576,
+"ball": 81922,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,5)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 5,
+"lower": 36,
+"upper": 128,
+"N": 4194304,
+"ball": 143980,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(10,6)",
+"radices": "4,4,4,4,4,4,4,4,4,4",
+"R": 6,
+"lower": 8,
+"upper": 16,
+"N": 1048576,
+"ball": 235012,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,6)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 6,
+"lower": 14,
+"upper": 32,
+"N": 4194304,
+"ball": 480778,
+"upper_ref": "keri-4-5-pdf"
+},
+{
+"name": "K4(11,7)",
+"radices": "4,4,4,4,4,4,4,4,4,4,4",
+"R": 7,
+"lower": 8,
+"upper": 11,
+"N": 4194304,
+"ball": 1202488,
+"upper_ref": "keri-4-5-pdf"
+}
+]
