@@ -19,6 +19,35 @@ for i in range(n):
     cls.append([(1 << i) + 1] if i < k else [-((1 << i) + 1)])
 card = CardEnc.atmost(lits=list(range(1, N + 1)), bound=M, top_id=N, encoding=EncType.seqcounter)
 allc = cls + card.clauses
+# lex-leader symmetry breaking for coordinate transpositions inside each block {0..k-1}, {k..n-1}
+# (they fix vertex 0 and the prescribed set of codeword neighbours, so the constraints are sound).
+top = card.nv
+if "--nosb" not in sys.argv:
+    blocks = [list(range(k)), list(range(k, n))]
+    for blk in blocks:
+        for a, b in itertools.combinations(blk, 2):
+            def sw(v):
+                ba, bb = (v >> a) & 1, (v >> b) & 1
+                if ba != bb: v ^= (1 << a) | (1 << b)
+                return v
+            moved = [v for v in range(N) if sw(v) != v]
+            # x <=lex x o sw over the moved variables in increasing vertex order
+            top += 1; e = top; allc.append([e])
+            for v in moved:
+                x, y = v + 1, sw(v) + 1
+                allc.append([-e, -x, y])
+                top += 1; e2 = top
+                allc.append([-e, x, y, e2]); allc.append([-e, -x, -y, e2])
+                e = e2
+
+if "--maxdeg" in sys.argv:
+    # WLOG vertex 0 is a codeword with the maximum number k of codeword neighbours:
+    # every codeword v has at most k codeword neighbours (conditional cardinality).
+    for v in range(N):
+        nb = [u + 1 for u in sorted(op(v))]
+        enc = CardEnc.atmost(lits=nb, bound=k, top_id=top, encoding=EncType.seqcounter)
+        top = max(top, enc.nv)
+        for c in enc.clauses: allc.append(c + [-(v + 1)])
 proof = sys.argv[sys.argv.index("--proof") + 1] if "--proof" in sys.argv else None
 t = time.time()
 with Solver(name="cadical195", bootstrap_with=allc, with_proof=bool(proof)) as s:
