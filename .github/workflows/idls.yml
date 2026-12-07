@@ -17,7 +17,7 @@ jobs:
       - run: gcc -O3 -march=native -o idls src/idls.c
       - run: |
           mkdir -p out
-          desc() { kind=$1; n=$2; M=$3; stop=$4; secs=$5; K=$(echo $kind | tr a-z A-Z)
+          desc() { kind=$1; n=$2; M=$3; stop=$4; secs=$5; K=$(echo $kind | tr a-z A-Z); echo "start $kind $n $M"
             while [ $M -ge $stop ]; do
               f=out/${K}_Q${n}_${M}.txt
               r=$(timeout $((secs+30)) ./idls $kind $n $M $((M*13+n+${{ github.run_number }})) $secs $f 2>/dev/null)
