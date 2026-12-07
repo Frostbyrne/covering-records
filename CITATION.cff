@@ -3,6 +3,7 @@ message: "If you use these codes or bounds, please cite this repository."
 title: "New upper bounds for locating-dominating codes in binary hypercubes, with verifiable certificates"
 authors:
   - name: "Frostbyrne"
+doi: "10.5281/zenodo.24943354"
 version: "1.0.2"
 date-released: "2026-12-07"
 repository-code: "https://github.com/Frostbyrne/covering-records"

@@ -12,6 +12,7 @@ https://github.com/Frostbyrne/covering-records
 | 1 | Bibliography of identifying / locating-dominating codes (maintained by Devin Jean) | GitHub issue https://github.com/dragazo/bibdom/issues/1 | filed, open | 2026-12-07 |
 | 2 | Authors of the bounds table (V. Junnila, T. Laihonen, T. Lehtilä, University of Turku) | email to viljun@utu.fi, terolai@utu.fi, tuomoleh@gmail.com (addresses from the arXiv PDFs) | sent by monitor outreach fork | 2026-12-07 |
 | 3 | GitHub release v1.0 + Pages write-up | https://github.com/Frostbyrne/covering-records/releases/tag/v1.0 , https://frostbyrne.github.io/covering-records/ | published | 2026-12-07 |
+| 4 | Zenodo archive | concept DOI https://doi.org/10.5281/zenodo.24943354 (v1.0.2 record 10.5281/zenodo.24944083) | minted | 2026-12-07 |
 
 ### Email for item 2 (sent 2026-12-07 by the monitor outreach process; text below)
 

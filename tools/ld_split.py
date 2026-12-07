@@ -25,13 +25,16 @@ top = card.nv
 if "--nosb" not in sys.argv:
     blocks = [list(range(k)), list(range(k, n))]
     if "--m" in sys.argv:
-        # refine for k=1: among e0+ej (j=1..n-1) exactly the first m are codewords
-        assert k == 1
-        m = int(sys.argv[sys.argv.index("--m") + 1])
+        # second-level split (k >= 1): among e0+ej, j in 1..k-1 exactly the first m1 are codewords,
+        # among j in k..n-1 exactly the first m2 (WLOG by S_{k-1} x S_{n-k} fixing coordinate 0).
+        assert k >= 1
+        m1, m2 = map(int, sys.argv[sys.argv.index("--m") + 1].split(","))
+        A, B = list(range(1, k)), list(range(k, n))
+        on = set(A[:m1]) | set(B[:m2])
         for j in range(1, n):
             v = 1 | (1 << j)
-            allc.append([v + 1] if j <= m else [-(v + 1)])
-        blocks = [[0], list(range(1, m + 1)), list(range(m + 1, n))]
+            allc.append([v + 1] if j in on else [-(v + 1)])
+        blocks = [[0], A[:m1], A[m1:], B[:m2], B[m2:]]
     for blk in blocks:
         for a, b in itertools.combinations(blk, 2):
             def sw(v):

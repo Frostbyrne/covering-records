@@ -1,5 +1,7 @@
 # covering-records
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943354.svg)](https://doi.org/10.5281/zenodo.24943354)
+
 **New upper bounds for locating-dominating codes in binary hypercubes Q<sub>7</sub>–Q<sub>10</sub>**, with
 explicit certificates checked by two independently written verifiers.
 
