@@ -1,0 +1,36 @@
+name: t3
+on:
+  workflow_dispatch:
+    inputs:
+      list: {default: "runs/t3cloud.txt"}
+      seconds: {default: "1500"}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        job: [0, 1]
+    steps:
+      - uses: actions/checkout@v5
+      - run: gcc -O3 -march=native -o wht3 src/wht3.c -lm && gcc -O3 -march=native -o wht2 src/wht.c && pip install numpy >/dev/null
+      - run: |
+          mkdir -p out
+          i=0
+          while read q n R m s; do
+            if [ $((i % 2)) -eq ${{ matrix.job }} ]; then
+              if [ "$q" = 3 ]; then B=./wht3; else B=./wht2; fi
+              ( Q=$q $B $n $R $m $s $((i*7+${{ github.run_number }})) ${{ inputs.seconds }} out/c_q${q}_${n}_${R}_${m}_${s}_$i.cert > out/r_$i.txt 2>/dev/null ) &
+            fi
+            i=$((i+1))
+          done < ${{ inputs.list }}
+          wait
+          cat out/r_*.txt
+          for c in out/*.cert; do [ -f "$c" ] || continue; set -- $(head -1 $c); n=$1; R=$3; q=$5
+            python3 tools/mat2code.py $c > $c.words
+            python3 verify.py $(python3 -c "print(','.join(['$q']*$n))") $R $c.words; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "t3-${{ matrix.job }}", path: out/}

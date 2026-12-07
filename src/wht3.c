@@ -81,9 +81,17 @@ int main(int argc,char**argv){
   Fa=malloc(N*sizeof(i128)); Fb=malloc(N*sizeof(i128)); Ga=malloc(N*sizeof(i128)); Gb=malloc(N*sizeof(i128)); corr=malloc(N*8);
   int64_t *f=malloc(N*8), *g=malloc(N*8); uint16_t *cc=malloc(N*2);
   for(uint32_t y=0;y<N;y++) w[y]=1;
-  if(argc>8){ FILE*fi=fopen(argv[8],"r"); int a,b,c,d,e; if(fscanf(fi,"%d %d %d %d %d",&a,&b,&c,&d,&e)!=5) return 3;
-    for(int i=0;i<n;i++) if(fscanf(fi,"%u",&col[i])!=1) return 3; int s0=0; uint32_t v; while(s0<S && fscanf(fi,"%u",&v)==1) syn[s0++]=v; fclose(fi);
-    while(s0<S) syn[s0++]=rnd()%N; }
+  if(argc>8){ FILE*fi=fopen(argv[8],"r"); int a,m0,c,s0f,e; if(fscanf(fi,"%d %d %d %d %d",&a,&m0,&c,&s0f,&e)!=5) return 3;
+    for(int i=0;i<n;i++) if(fscanf(fi,"%u",&col[i])!=1) return 3;
+    uint32_t tmp[8192]; int s0=0; uint32_t v; while(s0<s0f && fscanf(fi,"%u",&v)==1) tmp[s0++]=v; fclose(fi);
+    if(m0==m-1){ // lift: append a random row; S x {0,1,2}
+      do { for(int i=0;i<n;i++) col[i]=col[i]%p3[m-1] + (uint32_t)(rnd()%3)*p3[m-1]; } while(rank3()<m);
+      int k=0; for(int j=0;j<s0;j++) for(uint32_t t=0;t<3;t++) tmp[s0+k++]=tmp[j]+t*p3[m-1];
+      for(int j=0;j<k;j++) tmp[j]=tmp[s0+j]; s0=k; }
+    // random order, keep S of them
+    for(int j=s0-1;j>0;j--){ int r=rnd()%(j+1); uint32_t t=tmp[j]; tmp[j]=tmp[r]; tmp[r]=t; }
+    int ss=0; for(int j=0;j<s0 && ss<S;j++) syn[ss++]=tmp[j];
+    while(ss<S) syn[ss++]=rnd()%N; }
   else { do { for(int i=0;i<n;i++){ do col[i]=rnd()%N; while(!col[i]); } } while(rank3()<m); for(int s=0;s<S;s++) syn[s]=rnd()%N; }
   int64_t *tabuC=calloc(n,8), *tabuS=calloc(S,8); int tc=2+n/4, ts=2+S/4; int TOPK=6;
   int64_t best=uncov_count(); double t0=now(); int64_t it=0;
