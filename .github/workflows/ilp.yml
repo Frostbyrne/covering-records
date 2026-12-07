@@ -1,0 +1,26 @@
+name: ilp
+on:
+  workflow_dispatch:
+    inputs:
+      cells: {default: "ld 7;lid 7"}
+      seconds: {default: "1650"}
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        job: [0, 1]
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install numpy highspy >/dev/null
+      - run: |
+          IFS=';' read -ra C <<< "${{ inputs.cells }}"
+          set -- ${C[${{ matrix.job }}]}
+          python3 tools/idcodes.py $1 $2 ${{ inputs.seconds }} --fix0 > log.txt 2>&1 || true
+          tail -n 40 log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "ilp-${{ matrix.job }}", path: log.txt}
