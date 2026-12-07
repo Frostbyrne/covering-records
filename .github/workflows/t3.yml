@@ -2,7 +2,7 @@ name: t3
 on:
   workflow_dispatch:
     inputs:
-      list: {default: "runs/t3cloud.txt"}
+      list: {default: "lists/t3cloud.txt"}
       seconds: {default: "1500"}
 jobs:
   search:
