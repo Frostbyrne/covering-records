@@ -1,0 +1,23 @@
+name: perm
+on:
+  workflow_dispatch:
+    inputs:
+      seconds: {default: "19000"}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: ["8 4","8 5","9 4","9 5","9 6","9 7","9 8","10 5","10 6","10 7","10 8","10 9"]
+    steps:
+      - uses: actions/checkout@v5
+      - run: gcc -O3 -march=native -o porb src/porb.c && gcc -O3 -march=native -o perm src/perm.c
+      - run: |
+          mkdir -p out; set -- ${{ matrix.cell }}
+          for s in 1 2 3 4; do G=$((500 * s * s)); ./porb $1 $2 $((s+100)) ${{ inputs.seconds }} out/M_$1_$2_s$s.txt $G 2> out/log_$1_$2_s$s.txt & done; wait
+          grep -h "^n=" out/*.txt || true; tail -n 3 out/log_*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "perm-${{ strategy.job-index }}", path: out/}

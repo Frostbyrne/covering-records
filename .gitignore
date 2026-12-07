@@ -6,3 +6,6 @@ summary_*.txt
 data/*.pdf
 data/*.htm*
 __pycache__/
+mat
+perm
+porb

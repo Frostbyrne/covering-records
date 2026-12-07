@@ -30,6 +30,7 @@ static int64_t *addtime; // slot -> step added
 static uint32_t *remtime;
 
 static uint64_t rs;
+static int EX=0; static int64_t *gainarr; static int64_t *ballb3;
 static inline uint64_t rnd(void){ rs ^= rs<<13; rs ^= rs>>7; rs ^= rs<<17; return rs; }
 
 static void gen_patterns(void){
@@ -79,7 +80,7 @@ static void add_cw(int s, int64_t v, int64_t *buf){
   ball(v,buf);
   for(int p=0;p<bsz;p++){ int64_t y=buf[p];
     cnt[y]++; sumslot[y]+=s;
-    if(cnt[y]==1){ unc_del(y); loss[s]+=w[y]; }
+    if(cnt[y]==1){ unc_del(y); loss[s]+=w[y]; if(EX){ ball(y,ballb3); for(int q=0;q<bsz;q++) gainarr[ballb3[q]]-=w[y]; } }
     else if(cnt[y]==2){ int u=sumslot[y]-s; loss[u]-=w[y]; }
   }
 }
@@ -88,7 +89,7 @@ static void rem_cw(int s, int64_t *buf){
   ball(v,buf);
   for(int p=0;p<bsz;p++){ int64_t y=buf[p];
     cnt[y]--; sumslot[y]-=s;
-    if(cnt[y]==0){ unc_add(y); }
+    if(cnt[y]==0){ unc_add(y); if(EX){ ball(y,ballb3); for(int q=0;q<bsz;q++) gainarr[ballb3[q]]+=w[y]; } }
     else if(cnt[y]==1){ int u=sumslot[y]; loss[u]+=w[y]; }
   }
   code[s]=-1;
@@ -115,6 +116,8 @@ int main(int argc, char**argv){
   for(int64_t i=0;i<N;i++){ w[i]=1; slotof[i]=-1; }
   nunc=0; for(int64_t i=0;i<N;i++) unc_add(i);
   int64_t *buf=malloc(sizeof(int64_t)*bsz), *buf2=malloc(sizeof(int64_t)*bsz);
+  EX = argc>9 ? atoi(argv[9]) : 0; ballb3=malloc(sizeof(int64_t)*bsz);
+  if(EX){ gainarr=malloc(N*8); for(int64_t i=0;i<N;i++) gainarr[i]=bsz; }
   // greedy-ish init: random uncovered point's ball, pick best of K
   for(int s2=0;s2<M;s2++){
     int64_t best=-1,bg=-1;
@@ -136,6 +139,11 @@ int main(int argc, char**argv){
       int64_t x=unc[rnd()%nunc];
       ball(x,buf2);
       int64_t bv=-1, bg=-1;
+      if(EX){
+        for(int t=0;t<bsz;t++){ int64_t v=buf2[t]; if(slotof[v]>=0) continue;
+          if(remtime[v] && step-remtime[v] < tabu_rem) continue;
+          int64_t g=gainarr[v]; if(g>bg || (g==bg && (rnd()&1))){bg=g;bv=v;} }
+      } else {
       int tries = K < bsz ? K : bsz;
       for(int t=0;t<tries;t++){
         int64_t v = (tries==bsz)? buf2[t] : buf2[rnd()%bsz];
@@ -143,6 +151,7 @@ int main(int argc, char**argv){
         if(remtime[v] && step-remtime[v] < tabu_rem) continue;
         int64_t g=gain_of(v,buf);
         if(g>bg || (g==bg && (rnd()&1))){bg=g;bv=v;}
+      }
       }
       if(bv<0) continue;
       add_cw(M,bv,buf);           // temp slot M
@@ -154,7 +163,7 @@ int main(int argc, char**argv){
       // relabel slot M -> bs
       { int64_t v=code[M]; ball(v,buf); for(int p=0;p<bsz;p++) sumslot[buf[p]] -= (M-bs);
         code[bs]=v; slotof[v]=bs; loss[bs]=loss[M]; code[M]=-1; addtime[bs]=step; }
-      for(int64_t i=0;i<nunc;i++){ w[unc[i]]++; }
+      for(int64_t i=0;i<nunc;i++){ int64_t y=unc[i]; w[y]++; if(EX){ ball(y,ballb3); for(int q=0;q<bsz;q++) gainarr[ballb3[q]]++; } }
       if(nunc<bestunc){ bestunc=nunc; }
     }
     double el=now()-t0;
