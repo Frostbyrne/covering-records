@@ -1,1 +1,0 @@
-FAIL q=3 n=11 R=4 m=9 s=8 best_unc=24 it=60672 t=1500.0
